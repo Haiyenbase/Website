@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BanGia — Nền tảng đấu thầu trực tuyến</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d0d0b;--ink2:#1e1e1a;--ink3:#2e2e28;
+  --muted:#6b6b62;--muted2:#9a9a90;
+  --rule:#e8e6df;--surf:#f7f5ef;--white:#fdfcf8;
+  --teal:#0f6e56;--teal-l:#1d9e75;--teal-xl:#e1f5ee;--teal-dk:#085041;
+  --purple:#534ab7;--purple-xl:#eeedfe;--purple-dk:#3c3489;
+  --amber:#854f0b;--amber-l:#fac775;--amber-xl:#faeeda;--amber-dk:#633806;
+  --red:#a32d2d;--red-xl:#fcebeb;
+  --green-xl:#eaf3de;--green:#27500a;
+  --serif:'Inter',sans-serif;
+  --sans:'Inter',sans-serif;
+  --r:10px;--rl:14px;--rxl:18px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--surf);color:var(--ink);min-height:100vh;}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:60px;
+  background:rgba(253,252,248,.96);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--rule);
+}
+.logo{font-family:var(--serif);font-size:22px;font-weight:500;color:var(--ink);text-decoration:none;cursor:pointer;display:flex;align-items:center;gap:9px;}
+.logo-mark{width:28px;height:28px;background:var(--teal);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.logo-mark i{font-size:14px;color:var(--teal-xl);}
+.nav-tabs{display:flex;gap:4px;align-items:center;}
+.ntab{
+  display:flex;align-items:center;gap:6px;
+  padding:7px 14px;font-family:var(--sans);font-size:13px;font-weight:500;
+  color:var(--muted);background:transparent;border:none;
+  border-radius:20px;
+  cursor:pointer;transition:color .15s,background .15s;
+  white-space:nowrap;
+}
+.ntab i{font-size:15px;display:none;}
+.ntab:hover{color:var(--ink3);background:var(--surf);}
+.ntab.on{color:var(--teal-dk);background:var(--teal-xl);}
+.nav-r{display:flex;gap:8px;align-items:center;}
+.nav-user{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);margin-right:6px;}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--teal-xl);color:var(--teal-dk);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;}
+.btn-ghost{padding:7px 16px;border-radius:var(--r);border:1px solid var(--rule);background:transparent;font-family:var(--sans);font-size:13px;color:var(--ink3);cursor:pointer;transition:border-color .15s;}
+.btn-ghost:hover{border-color:var(--muted2);}
+.btn-solid{padding:7px 18px;border-radius:var(--r);border:none;background:var(--ink);font-family:var(--sans);font-size:13px;font-weight:500;color:var(--white);cursor:pointer;transition:background .15s;}
+.btn-solid:hover{background:var(--ink2);}
+
+/* PAGES */
+.page{display:none;min-height:calc(100vh - 60px);}
+.page.on{display:block;animation:fadeIn .2s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* SHARED */
+.container{max-width:1100px;margin:0 auto;padding:0 40px;}
+.badge{display:inline-flex;align-items:center;gap:3px;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500;}
+.b-tl{background:var(--teal-xl);color:var(--teal-dk);}
+.b-am{background:var(--amber-xl);color:var(--amber-dk);}
+.b-gy{background:var(--surf);color:var(--ink3);border:1px solid var(--rule);}
+.b-pu{background:var(--purple-xl);color:var(--purple-dk);}
+.b-gn{background:var(--green-xl);color:var(--green);}
+.card{background:var(--white);border:1px solid var(--rule);border-radius:var(--rl);padding:20px;}
+.btn-p{padding:9px 20px;border-radius:var(--r);background:var(--teal);color:var(--teal-xl);font-family:var(--sans);font-size:13px;font-weight:500;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .15s,transform .1s;}
+.btn-p:hover{background:var(--teal-dk);}
+.btn-p:active{transform:scale(.98);}
+.btn-o{padding:9px 16px;border-radius:var(--r);background:transparent;color:var(--ink3);font-family:var(--sans);font-size:13px;border:1px solid var(--rule);cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:border-color .15s;}
+.btn-o:hover{border-color:var(--muted2);}
+.btn-sm{padding:5px 12px;font-size:12px;}
+.sec-label{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;}
+.sec-h{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--ink);letter-spacing:-.3px;}
+
+/* ══ PAGE 1: HOME ══ */
+#p-home{background:var(--white);}
+.hero{padding:72px 40px 60px;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:500;color:var(--teal);background:var(--teal-xl);padding:4px 12px;border-radius:20px;margin-bottom:16px;}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--teal-l);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:var(--serif);font-size:48px;font-weight:600;line-height:1.15;letter-spacing:-.5px;color:var(--ink);margin-bottom:16px;}
+.hero h1 em{font-style:italic;color:var(--teal);}
+.hero-sub{font-size:15px;font-weight:300;color:var(--muted);line-height:1.75;margin-bottom:28px;}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.hero-note{margin-top:14px;font-size:12px;color:var(--muted2);}
+.hero-card{background:var(--surf);border:1px solid var(--rule);border-radius:var(--rxl);padding:22px;display:flex;flex-direction:column;gap:12px;}
+.hc-label{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);}
+.stat4{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.sbox{background:var(--white);border:1px solid var(--rule);border-radius:var(--r);padding:13px;}
+.sn{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--ink);}
+.sn.g{color:var(--teal);}
+.sn.a{color:var(--amber);}
+.sl{font-size:11px;color:var(--muted2);margin-top:2px;}
+.mini-flow{background:var(--white);border:1px solid var(--rule);border-radius:var(--r);padding:11px 14px;display:flex;align-items:center;justify-content:space-between;}
+.mf-step{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);}
+.mf-dot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;}
+.d1{background:var(--teal-xl);color:var(--teal-dk);}
+.d2{background:var(--purple-xl);color:var(--purple-dk);}
+.d3{background:var(--amber-xl);color:var(--amber-dk);}
+.mf-arr{color:var(--rule);font-size:13px;}
+.live-list{background:var(--white);border:1px solid var(--rule);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:7px;}
+.live-row{display:flex;align-items:center;justify-content:space-between;font-size:12px;}
+.live-nm{color:var(--muted);}
+.live-st{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:500;}
+.lst-on{color:var(--teal);}
+.lst-wt{color:var(--amber);}
+.ldot-on{width:5px;height:5px;border-radius:50%;background:var(--teal-l);animation:pulse 2s infinite;}
+.ldot-wt{width:5px;height:5px;border-radius:50%;background:var(--amber-l);}
+
+.steps-sec{padding:64px 40px;background:var(--surf);border-top:1px solid var(--rule);}
+.steps-inner{max-width:1100px;margin:0 auto;}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border-radius:var(--rxl);overflow:hidden;margin-top:36px;}
+.step-col{background:var(--white);padding:28px 24px;transition:background .2s;cursor:pointer;position:relative;}
+.step-col::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.sc1::before{background:var(--teal-l);}
+.sc2::before{background:var(--purple);}
+.sc3::before{background:var(--amber-l);}
+.step-col:hover{background:var(--surf);}
+.step-num{font-family:var(--serif);font-size:36px;font-weight:700;line-height:1;margin-bottom:12px;}
+.snum1{color:var(--teal);}
+.snum2{color:var(--purple);}
+.snum3{color:var(--amber);}
+.step-col h3{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink);margin-bottom:5px;}
+.step-who{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.04em;padding:2px 8px;border-radius:20px;margin-bottom:10px;}
+.sw1{background:var(--teal-xl);color:var(--teal-dk);}
+.sw2{background:var(--purple-xl);color:var(--purple-dk);}
+.sw3{background:var(--amber-xl);color:var(--amber-dk);}
+.step-col p{font-size:13px;font-weight:300;color:var(--muted);line-height:1.65;margin-bottom:12px;}
+.step-items{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.step-items li{display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--ink3);}
+.sim{width:13px;height:13px;border-radius:50%;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;}
+.sim::after{content:'';display:block;width:5px;height:5px;border-radius:50%;}
+.si1{background:var(--teal-xl);}
+.si1::after{background:var(--teal);}
+.si2{background:var(--purple-xl);}
+.si2::after{background:var(--purple);}
+.si3{background:var(--amber-xl);}
+.si3::after{background:var(--amber);}
+
+.integ-strip{background:var(--ink);padding:44px 40px;}
+.integ-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;}
+.ig-title{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--white);margin-bottom:8px;}
+.ig-sub{font-size:13px;font-weight:300;color:rgba(255,255,255,.5);line-height:1.65;max-width:460px;}
+.ig-tags{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap;}
+.ig-tag{font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.55);}
+.btn-ig{padding:11px 22px;border-radius:var(--r);border:none;background:var(--teal-l);color:var(--white);font-family:var(--sans);font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;}
+.btn-ig:hover{background:var(--teal);}
+
+.home-footer{padding:28px 40px;background:var(--white);border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;}
+.hf-logo{font-family:var(--serif);font-size:18px;color:var(--ink);}
+.hf-links{display:flex;gap:22px;}
+.hf-links a{font-size:12px;color:var(--muted2);text-decoration:none;}
+.hf-copy{font-size:12px;color:var(--rule);}
+
+/* ══ PAGE 2: CATALOG ══ */
+#p-cat{background:var(--surf);}
+.cat-header{background:var(--white);border-bottom:1px solid var(--rule);padding:24px 40px;}
+.cat-header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+.cat-search{display:flex;align-items:center;gap:10px;background:var(--surf);border:1px solid var(--rule);border-radius:var(--r);padding:8px 14px;flex:1;max-width:360px;}
+.cat-search i{font-size:16px;color:var(--muted2);}
+.cat-search input{border:none;background:transparent;font-family:var(--sans);font-size:13px;color:var(--ink);outline:none;flex:1;}
+.filter-row{display:flex;gap:8px;align-items:center;padding:14px 40px;border-bottom:1px solid var(--rule);background:var(--white);overflow-x:auto;}
+.filter-row-inner{display:flex;gap:7px;max-width:1100px;margin:0 auto;width:100%;}
+.fchip{padding:5px 13px;border-radius:20px;font-size:12px;border:1px solid var(--rule);background:var(--white);color:var(--muted);cursor:pointer;white-space:nowrap;transition:all .15s;}
+.fchip:hover{border-color:var(--muted2);color:var(--ink);}
+.fchip.on{background:var(--teal-xl);color:var(--teal-dk);border-color:#9FE1CB;}
+.cat-body{max-width:1100px;margin:0 auto;padding:24px 40px;display:flex;flex-direction:column;gap:12px;}
+.tc{background:var(--white);border:1px solid var(--rule);border-radius:var(--rl);padding:20px;cursor:pointer;transition:border-color .15s,transform .1s;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;}
+.tc:hover{border-color:var(--muted2);transform:translateY(-1px);}
+.tc-left{}
+.tc-name{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:3px;}
+.tc-id{font-size:12px;color:var(--muted);margin-bottom:10px;}
+.tc-meta{display:flex;gap:16px;font-size:12px;color:var(--muted);flex-wrap:wrap;}
+.tc-meta span{display:flex;align-items:center;gap:4px;}
+.tc-meta i{font-size:13px;}
+.tc-tags{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+.tc-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
+.btn-apply{padding:8px 18px;border-radius:var(--r);background:var(--teal);color:var(--teal-xl);font-family:var(--sans);font-size:12px;font-weight:500;border:none;cursor:pointer;white-space:nowrap;transition:background .15s;}
+.btn-apply:hover{background:var(--teal-dk);}
+.btn-apply:disabled{opacity:.4;cursor:not-allowed;background:var(--muted2);}
+.tc-closed{opacity:.75;}
+.tc-closed .tc-name{color:var(--muted);}
+.tc-closed:hover{transform:none;border-color:var(--rule)!important;cursor:default;}
+
+/* ══ PAGE 3: SUBMIT ══ */
+#p-submit{background:var(--surf);}
+.sub-header{background:var(--white);border-bottom:1px solid var(--rule);padding:20px 40px;}
+.sub-header-inner{max-width:800px;margin:0 auto;}
+.tender-banner{background:var(--surf);border:1px solid var(--rule);border-radius:var(--rl);padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+.tb-info{}
+.tb-name{font-size:14px;font-weight:500;color:var(--ink);}
+.tb-id{font-size:12px;color:var(--muted);margin-top:2px;}
+.dl-bar{display:flex;align-items:center;gap:8px;padding:9px 13px;background:var(--amber-xl);border-radius:var(--r);font-size:12px;color:var(--amber-dk);}
+.dl-bar i{font-size:15px;}
+.sub-body{max-width:800px;margin:0 auto;padding:24px 40px;display:flex;flex-direction:column;gap:14px;}
+.form-card{background:var(--white);border:1px solid var(--rule);border-radius:var(--rl);padding:20px;}
+.fc-title{font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--surf);margin-bottom:14px;}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fgrid.c1{grid-template-columns:1fr;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg.full{grid-column:1/-1;}
+.fg label{font-size:12px;font-weight:500;color:var(--ink3);}
+.fg input,.fg select,.fg textarea{padding:8px 11px;border-radius:var(--r);border:1px solid var(--rule);background:var(--white);font-family:var(--sans);font-size:13px;color:var(--ink);transition:border-color .15s;outline:none;width:100%;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:rgba(29,158,117,.5);}
+.fg input:read-only{background:var(--surf);color:var(--muted);}
+.fg textarea{resize:vertical;min-height:72px;}
+.fg select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239a9a90' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;}
+.price-row{display:flex;align-items:center;gap:8px;}
+.price-row input{flex:1;}
+.price-unit{font-size:13px;color:var(--muted);white-space:nowrap;}
+.upload-zone{border:1.5px dashed var(--rule);border-radius:var(--r);padding:20px;text-align:center;cursor:pointer;transition:border-color .15s;background:var(--surf);}
+.upload-zone:hover{border-color:var(--teal-l);}
+.uz-icon{font-size:24px;color:var(--muted2);margin-bottom:8px;}
+.uz-txt{font-size:13px;color:var(--muted);}
+.uz-txt strong{color:var(--teal);}
+.uz-sub{font-size:11px;color:var(--muted2);margin-top:4px;}
+.file-items{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
+.fi{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--white);border:1px solid var(--rule);border-radius:var(--r);font-size:12px;}
+.fi-l{display:flex;align-items:center;gap:7px;color:var(--ink3);}
+.fi-l i{font-size:14px;color:var(--teal);}
+.fi-r{display:flex;align-items:center;gap:10px;color:var(--muted2);}
+.fi-del{background:none;border:none;cursor:pointer;color:var(--muted2);font-size:14px;line-height:1;padding:0;}
+.fi-del:hover{color:var(--red);}
+.encrypt-note{display:flex;align-items:center;gap:8px;padding:10px 13px;background:var(--teal-xl);border-radius:var(--r);font-size:12px;color:var(--teal-dk);}
+.encrypt-note i{font-size:15px;flex-shrink:0;}
+.pkg-select-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.pkg-select-label{font-size:13px;font-weight:500;color:var(--ink3);white-space:nowrap;}
+.pkg-select-wrap{flex:1;}
+.pkg-select-wrap select{width:100%;padding:9px 12px;border-radius:var(--r);border:1.5px solid var(--teal-l);background:var(--white);font-family:var(--sans);font-size:13px;color:var(--ink);outline:none;cursor:pointer;}
+.pkg-select-wrap select:focus{border-color:var(--teal);}
+
+
+.sub-footer-inner{max-width:800px;margin:0 auto;width:100%;display:flex;justify-content:space-between;align-items:center;}
+.sub-hint{font-size:12px;color:var(--muted);}
+.sub-actions{display:flex;gap:10px;}
+
+/* ══ PAGE 4: RESULT ══ */
+#p-result{background:var(--surf);}
+.res-header{background:var(--white);border-bottom:1px solid var(--rule);padding:24px 40px;}
+.res-header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+.res-frow{display:flex;gap:8px;align-items:center;padding:14px 40px;background:var(--white);border-bottom:1px solid var(--rule);}
+.res-frow-inner{max-width:1100px;margin:0 auto;width:100%;display:flex;gap:8px;}
+.res-body{max-width:1100px;margin:0 auto;padding:24px 40px;}
+.res-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;}
+.rst{background:var(--white);border:1px solid var(--rule);border-radius:var(--rl);padding:16px;}
+.rst-n{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--ink);}
+.rst-n.tl{color:var(--teal);}
+.rst-n.ab{color:var(--amber);}
+.rst-l{font-size:11px;color:var(--muted);margin-top:3px;}
+.res-cards{display:flex;flex-direction:column;gap:14px;}
+.rc{background:var(--white);border:1px solid var(--rule);border-radius:var(--rl);overflow:hidden;}
+.rc-hdr{padding:16px 20px;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;}
+.rc-name{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:3px;}
+.rc-meta{font-size:12px;color:var(--muted);}
+.rc-actions{display:flex;gap:8px;align-items:center;}
+.rtbl{width:100%;border-collapse:collapse;}
+.rtbl th{padding:9px 18px;font-size:10px;font-weight:500;color:var(--muted);text-align:left;background:var(--surf);border-bottom:1px solid var(--rule);text-transform:uppercase;letter-spacing:.05em;}
+.rtbl td{padding:13px 18px;font-size:13px;color:var(--ink3);border-bottom:1px solid var(--surf);vertical-align:middle;}
+.rtbl tr:last-child td{border-bottom:none;}
+.rtbl tr.wr td{background:rgba(15,110,86,.04);}
+.rtbl tr:hover td{background:var(--surf);}
+.rk{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;}
+.rk1{background:var(--amber-xl);color:var(--amber-dk);}
+.rk2{background:var(--surf);color:var(--muted);}
+.rk3{background:var(--surf);color:var(--muted);}
+.pw{color:var(--teal);font-weight:500;}
+.dp{color:var(--red);font-size:12px;}
+.dn{color:var(--teal);font-size:12px;}
+.winner-box{margin:0;padding:14px 18px;background:rgba(15,110,86,.05);border-top:1px solid rgba(15,110,86,.12);}
+.wb-t{font-size:12px;font-weight:500;color:var(--teal-dk);margin-bottom:3px;}
+.wb-s{font-size:12px;color:var(--teal);margin-bottom:2px;}
+.wb-n{font-size:11px;color:rgba(15,110,86,.6);}
+.pending-box{padding:24px;text-align:center;}
+.pb-icon{font-size:28px;color:var(--muted2);margin-bottom:8px;}
+.pb-t{font-size:13px;color:var(--muted);}
+.pb-s{font-size:12px;color:var(--muted2);margin-top:3px;}
+
+@media(max-width:900px){
+  nav{padding:0 16px;}
+  .nav-tabs{overflow-x:auto;}
+  .ntab{padding:6px 11px;font-size:12px;}
+  .hero,.steps-sec,.integ-strip,.home-footer{padding-left:20px;padding-right:20px;}
+  .hero{grid-template-columns:1fr;gap:32px;padding-top:44px;}
+  .hero h1{font-size:36px;}
+  .steps-grid{grid-template-columns:1fr;}
+  .integ-inner{grid-template-columns:1fr;}
+  .cat-header,.res-header,.filter-row,.res-frow{padding-left:20px;padding-right:20px;}
+  .cat-body,.sub-body,.res-body{padding-left:20px;padding-right:20px;}
+  .res-stats{grid-template-columns:1fr 1fr;}
+  .sub-header{padding-left:20px;padding-right:20px;}
+  .sub-footer{padding-left:20px;padding-right:20px;}
+  .tc{grid-template-columns:1fr;}
+}
+
+.ico{display:inline-block;width:1em;height:1em;vertical-align:-0.15em;stroke:currentColor;fill:none;flex-shrink:0;}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo" onclick="goto('home')">
+    <div class="logo-mark"><svg class="ico" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M14 6l-8.5 8.5a2.121 2.121 0 0 0 3 3L17 9m-3-3l2-2 3 3-2 2m-3-3 3 3M3 21h4"/></svg></div>
+    BanGia
+  </span>
+  <div class="nav-tabs">
+    <button class="ntab on" id="nt-home" onclick="goto('home')">🏠 Trang chủ</button>
+    <button class="ntab" id="nt-cat" onclick="goto('cat')">📋 Danh mục gói thầu</button>
+    <button class="ntab" id="nt-submit" onclick="goto('submit')">📤 Nộp hồ sơ thầu</button>
+    <button class="ntab" id="nt-result" onclick="goto('result')">🏆 Kết quả đấu thầu</button>
+  </div>
+  <div class="nav-r">
+    <div class="nav-user"><div class="avatar">NT</div>Nguyễn Thành</div>
+    <button class="btn-ghost">Đổi mật khẩu</button>
+  </div>
+</nav>
+
+<!-- ══ PAGE 1: TRANG CHỦ ══ -->
+<div id="p-home" class="page on">
+  <div class="hero">
+    <div>
+      <div class="hero-badge"><div class="hero-dot"></div>Nền tảng đang hoạt động</div>
+      <h1>Đấu thầu<br>minh bạch,<br><em>kết quả tức thì</em></h1>
+      <p class="hero-sub">Toàn bộ quy trình lựa chọn nhà thầu nội bộ trên một nền tảng — tự động hóa, bảo mật, tích hợp Base Service.</p>
+      <div class="hero-btns">
+        <button class="btn-p" onclick="goto('cat')">Xem gói thầu đang mở <svg class="ico" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        <button class="btn-o" onclick="goto('submit')">Nộp hồ sơ thầu</button>
+      </div>
+      <p class="hero-note">Miễn phí 30 ngày · Không cần thẻ tín dụng</p>
+    </div>
+    <div class="hero-card">
+      <div class="hc-label">Tổng quan hôm nay</div>
+      <div class="stat4">
+        <div class="sbox"><div class="sn g">24</div><div class="sl">Gói đang mở</div></div>
+        <div class="sbox"><div class="sn">138</div><div class="sl">Hồ sơ đã nộp</div></div>
+        <div class="sbox"><div class="sn a">7</div><div class="sl">Kết quả hôm nay</div></div>
+        <div class="sbox"><div class="sn">56</div><div class="sl">Nhà thầu</div></div>
+      </div>
+      <div class="mini-flow">
+        <div class="mf-step"><div class="mf-dot d1">1</div>Mở thầu</div>
+        <span class="mf-arr">→</span>
+        <div class="mf-step"><div class="mf-dot d2">2</div>Nộp hồ sơ</div>
+        <span class="mf-arr">→</span>
+        <div class="mf-step"><div class="mf-dot d3">3</div>Kết quả</div>
+      </div>
+      <div class="live-list">
+        <div class="live-row"><span class="live-nm">GT-2025-001 · Thiết bị VP Q2</span><div class="live-st lst-on"><div class="ldot-on"></div>Đang mở</div></div>
+        <div class="live-row"><span class="live-nm">GT-2025-002 · Dịch vụ vệ sinh</span><div class="live-st lst-wt"><div class="ldot-wt"></div>Chờ nộp</div></div>
+        <div class="live-row"><span class="live-nm">GT-2025-003 · In ấn Q2</span><div class="live-st lst-on"><div class="ldot-on"></div>Đang mở</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="steps-sec">
+    <div class="steps-inner">
+      <div class="sec-label">Quy trình</div>
+      <h2 class="sec-h">3 bước, hoàn toàn tự động</h2>
+      <div class="steps-grid">
+        <div class="step-col sc1" onclick="goto('cat')">
+          <div class="step-num snum1">01</div>
+          <h3>Mở thầu</h3>
+          <span class="step-who sw1">Bên mời thầu</span>
+          <p>Tạo gói thầu với đầy đủ thông tin kỹ thuật, thương mại. Hệ thống tự động thông báo đến nhà thầu.</p>
+          <ul class="step-items">
+            <li><div class="sim si1"></div>Tạo & đăng gói thầu</li>
+            <li><div class="sim si1"></div>Đính kèm hồ sơ mời thầu</li>
+            <li><div class="sim si1"></div>Thông báo tự động</li>
+            <li><div class="sim si1"></div>Đặt deadline & nhắc nhở</li>
+          </ul>
+        </div>
+        <div class="step-col sc2" onclick="goto('submit')">
+          <div class="step-num snum2">02</div>
+          <h3>Nộp hồ sơ</h3>
+          <span class="step-who sw2">Nhà thầu</span>
+          <p>Upload tài liệu, điền giá dự thầu. Hồ sơ được mã hóa tự động đến khi đến giờ mở thầu.</p>
+          <ul class="step-items">
+            <li><div class="sim si2"></div>Upload tài liệu dự thầu</li>
+            <li><div class="sim si2"></div>Điền giá & ghi chú</li>
+            <li><div class="sim si2"></div>Mã hóa đến deadline</li>
+            <li><div class="sim si2"></div>Email xác nhận ngay</li>
+          </ul>
+        </div>
+        <div class="step-col sc3" onclick="goto('result')">
+          <div class="step-num snum3">03</div>
+          <h3>Báo kết quả</h3>
+          <span class="step-who sw3">Công khai</span>
+          <p>Hệ thống tự động mở hồ sơ, xếp hạng theo giá và năng lực, công bố kết quả công khai.</p>
+          <ul class="step-items">
+            <li><div class="sim si3"></div>Mở thầu tự động đúng giờ</li>
+            <li><div class="sim si3"></div>Xếp hạng giá công khai</li>
+            <li><div class="sim si3"></div>Email kết quả</li>
+            <li><div class="sim si3"></div>Đồng bộ Base Service</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="integ-strip">
+    <div class="integ-inner">
+      <div>
+        <h3 class="ig-title">Tích hợp Base Service</h3>
+        <p class="ig-sub">Dữ liệu đấu thầu tự động đồng bộ về Base Service sau khi phê duyệt. Không nhập tay, toàn bộ lịch sử lưu trữ tập trung.</p>
+        <div class="ig-tags">
+          <span class="ig-tag">Đồng bộ tự động</span>
+          <span class="ig-tag">Audit log đầy đủ</span>
+          <span class="ig-tag">Phân quyền 2 vai</span>
+          <span class="ig-tag">API kết nối</span>
+          <span class="ig-tag">Mã hóa dữ liệu</span>
+        </div>
+      </div>
+      <button class="btn-ig" onclick="goto('result')">Xem kết quả mẫu →</button>
+    </div>
+  </div>
+
+  <div class="home-footer">
+    <span class="hf-logo">BanGia</span>
+    <div class="hf-links">
+      <a href="#">Quy trình</a>
+      <a href="#">Tích hợp</a>
+      <a href="#">Hướng dẫn</a>
+      <a href="#">Liên hệ</a>
+    </div>
+    <span class="hf-copy">© 2025 BanGia Platform</span>
+  </div>
+</div>
+
+<!-- ══ PAGE 2: DANH MỤC ══ -->
+<div id="p-cat" class="page">
+  <div class="cat-header">
+    <div class="cat-header-inner">
+      <div>
+        <h1 style="font-family:var(--serif);font-size:22px;font-weight:500;color:var(--ink);">Danh mục gói thầu</h1>
+        <p style="font-size:13px;color:var(--muted);margin-top:2px;">24 gói thầu đang mở · cập nhật 15 phút trước</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <div class="cat-search">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="m20 20-4.35-4.35"/></svg>
+          <input type="text" placeholder="Tìm gói thầu...">
+        </div>
+        <button class="btn-p btn-sm"><svg class="ico" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M12 5v14M5 12h14"/></svg>Tạo gói thầu</button>
+      </div>
+    </div>
+  </div>
+  <div class="filter-row">
+    <div class="filter-row-inner">
+      <button class="fchip on">Tất cả (24)</button>
+      <button class="fchip">Đang mở (18)</button>
+      <button class="fchip">Sắp mở (4)</button>
+      <button class="fchip">Đã đóng (2)</button>
+      <button class="fchip">Chỉ định thầu</button>
+      <button class="fchip">Đấu thầu rộng rãi</button>
+    </div>
+  </div>
+  <div class="cat-body" id="cat-body">
+    <div class="tc" data-status="open" data-type="chi-dinh" onclick="goto('submit')">
+      <div class="tc-left">
+        <div class="tc-name">Mua sắm thiết bị văn phòng Q2/2025</div>
+        <div class="tc-id">GT-2025-001 · Phòng Mua sắm · Người tạo: Nguyễn Văn A</div>
+        <div class="tc-meta">
+          <span><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M16 3v4M8 3v4M4 11h16"/></svg>Hạn nộp: 20/05/2025</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M3 20c0-3.314 2.686-6 6-6s6 2.686 6 6"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M16 3.13a4 4 0 0 1 0 7.75M21 20c0-2.9-1.955-5.388-4.663-6.14"/></svg>3 nhà thầu được mời</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-5-6z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M14 3v6h6"/></svg>3/3 đã nộp hồ sơ</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M12 8v1m0 6v1m-2.5-5.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/></svg>Dự toán: 500.000.000đ</span>
+        </div>
+        <div class="tc-tags">
+          <span class="badge b-tl"><svg class="ico" style="font-size:10px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Đang mở</span>
+          <span class="badge b-gy">Chỉ định thầu</span>
+          <span class="badge b-gy">Giá thấp nhất</span>
+        </div>
+      </div>
+      <div class="tc-right">
+        <button class="btn-apply" onclick="event.stopPropagation();goto('submit')">Nộp hồ sơ <svg class="ico" style="font-size:12px;" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        <button class="btn-o btn-sm" onclick="event.stopPropagation();goto('result')">Xem kết quả</button>
+      </div>
+    </div>
+    <div class="tc" data-status="open" data-type="rong-rai" onclick="goto('submit')">
+      <div class="tc-left">
+        <div class="tc-name">Dịch vụ vệ sinh tòa nhà 2025</div>
+        <div class="tc-id">GT-2025-002 · Ban Quản trị · Người tạo: Trần Thị B</div>
+        <div class="tc-meta">
+          <span><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M16 3v4M8 3v4M4 11h16"/></svg>Hạn nộp: 05/06/2025</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M3 20c0-3.314 2.686-6 6-6s6 2.686 6 6"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M16 3.13a4 4 0 0 1 0 7.75M21 20c0-2.9-1.955-5.388-4.663-6.14"/></svg>2 nhà thầu được mời</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-5-6z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M14 3v6h6"/></svg>1/2 đã nộp hồ sơ</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M12 8v1m0 6v1m-2.5-5.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/></svg>Dự toán: 120.000.000đ</span>
+        </div>
+        <div class="tc-tags">
+          <span class="badge b-tl"><svg class="ico" style="font-size:10px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Đang mở</span>
+          <span class="badge b-gy">Đấu thầu rộng rãi</span>
+          <span class="badge b-gy">Giá & năng lực</span>
+        </div>
+      </div>
+      <div class="tc-right">
+        <button class="btn-apply" onclick="event.stopPropagation();goto('submit')">Nộp hồ sơ <svg class="ico" style="font-size:12px;" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="tc" data-status="upcoming" data-type="chi-dinh">
+      <div class="tc-left">
+        <div class="tc-name">In ấn tài liệu truyền thông Q2/2025</div>
+        <div class="tc-id">GT-2025-003 · Phòng Marketing · Người tạo: Lê Văn C</div>
+        <div class="tc-meta">
+          <span><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M16 3v4M8 3v4M4 11h16"/></svg>Mở từ: 01/06/2025</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M3 20c0-3.314 2.686-6 6-6s6 2.686 6 6"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M16 3.13a4 4 0 0 1 0 7.75M21 20c0-2.9-1.955-5.388-4.663-6.14"/></svg>4 nhà thầu được mời</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-5-6z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M14 3v6h6"/></svg>0/4 đã nộp hồ sơ</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M12 8v1m0 6v1m-2.5-5.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/></svg>Dự toán: 80.000.000đ</span>
+        </div>
+        <div class="tc-tags">
+          <span class="badge b-am">Sắp mở</span>
+          <span class="badge b-gy">Chỉ định thầu</span>
+          <span class="badge b-gy">Giá thấp nhất</span>
+        </div>
+      </div>
+      <div class="tc-right">
+        <button class="btn-apply" disabled>Chưa mở</button>
+      </div>
+    </div>
+    <div class="tc" data-status="open" data-type="chi-dinh" onclick="goto('submit')">
+      <div class="tc-left">
+        <div class="tc-name">Thuê xe đưa đón nhân viên tháng 6</div>
+        <div class="tc-id">GT-2025-004 · Phòng Hành chính · Người tạo: Phạm Thị D</div>
+        <div class="tc-meta">
+          <span><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M16 3v4M8 3v4M4 11h16"/></svg>Hạn nộp: 25/05/2025</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M3 20c0-3.314 2.686-6 6-6s6 2.686 6 6"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M16 3.13a4 4 0 0 1 0 7.75M21 20c0-2.9-1.955-5.388-4.663-6.14"/></svg>3 nhà thầu được mời</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-5-6z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M14 3v6h6"/></svg>2/3 đã nộp hồ sơ</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M12 8v1m0 6v1m-2.5-5.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/></svg>Dự toán: 45.000.000đ</span>
+        </div>
+        <div class="tc-tags">
+          <span class="badge b-tl"><svg class="ico" style="font-size:10px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Đang mở</span>
+          <span class="badge b-gy">Chỉ định thầu</span>
+          <span class="badge b-gy">Giá thấp nhất</span>
+        </div>
+      </div>
+      <div class="tc-right">
+        <button class="btn-apply" onclick="event.stopPropagation();goto('submit')">Nộp hồ sơ <svg class="ico" style="font-size:12px;" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="tc tc-closed" data-status="closed" data-type="rong-rai">
+      <div class="tc-left">
+        <div class="tc-name">Mua sắm đồng phục nhân viên Q1/2025</div>
+        <div class="tc-id">GT-2025-000 · Phòng Nhân sự · Người tạo: Ngô Thị E</div>
+        <div class="tc-meta">
+          <span><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M16 3v4M8 3v4M4 11h16"/></svg>Đã đóng: 10/04/2025</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M3 20c0-3.314 2.686-6 6-6s6 2.686 6 6"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M16 3.13a4 4 0 0 1 0 7.75M21 20c0-2.9-1.955-5.388-4.663-6.14"/></svg>4 nhà thầu</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-5-6z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M14 3v6h6"/></svg>4/4 đã nộp hồ sơ</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M12 8v1m0 6v1m-2.5-5.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/></svg>Dự toán: 200.000.000đ</span>
+        </div>
+        <div class="tc-tags">
+          <span class="badge b-gy"><svg class="ico" style="font-size:10px;" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Đã đóng</span>
+          <span class="badge b-gy">Đấu thầu rộng rãi</span>
+          <span class="badge b-gy">Giá & năng lực</span>
+        </div>
+      </div>
+      <div class="tc-right">
+        <button class="btn-apply" disabled>🔒 Đã đóng</button>
+        <button class="btn-o btn-sm" onclick="event.stopPropagation();goto('result')">Xem kết quả</button>
+      </div>
+    </div>
+    <div class="tc tc-closed" data-status="closed" data-type="chi-dinh">
+      <div class="tc-left">
+        <div class="tc-name">Bảo trì hệ thống điều hòa văn phòng</div>
+        <div class="tc-id">GT-2024-098 · Phòng Kỹ thuật · Người tạo: Vũ Văn F</div>
+        <div class="tc-meta">
+          <span><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M16 3v4M8 3v4M4 11h16"/></svg>Đã đóng: 28/03/2025</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M3 20c0-3.314 2.686-6 6-6s6 2.686 6 6"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M16 3.13a4 4 0 0 1 0 7.75M21 20c0-2.9-1.955-5.388-4.663-6.14"/></svg>3 nhà thầu</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-5-6z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M14 3v6h6"/></svg>3/3 đã nộp hồ sơ</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M12 8v1m0 6v1m-2.5-5.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/></svg>Dự toán: 35.000.000đ</span>
+        </div>
+        <div class="tc-tags">
+          <span class="badge b-gy"><svg class="ico" style="font-size:10px;" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Đã đóng</span>
+          <span class="badge b-gy">Chỉ định thầu</span>
+          <span class="badge b-gy">Giá thấp nhất</span>
+        </div>
+      </div>
+      <div class="tc-right">
+        <button class="btn-apply" disabled>🔒 Đã đóng</button>
+        <button class="btn-o btn-sm" onclick="event.stopPropagation();goto('result')">Xem kết quả</button>
+      </div>
+    </div>
+    <div id="cat-empty" style="display:none;text-align:center;padding:56px 0;color:var(--muted2);">
+      <div style="font-size:36px;margin-bottom:10px;">🔍</div>
+      <div style="font-size:14px;font-weight:500;color:var(--muted);">Không tìm thấy gói thầu phù hợp</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE 3: NỘP HỒ SƠ ══ -->
+<div id="p-submit" class="page">
+  <div class="sub-header">
+    <div class="sub-header-inner">
+      <!-- Step 0: Chọn gói thầu -->
+      <div class="pkg-select-row">
+        <label class="pkg-select-label">Chọn gói thầu muốn nộp hồ sơ</label>
+        <div class="pkg-select-wrap">
+          <select id="pkg-select" onchange="selectPackage(this.value)">
+            <option value="">-- Chọn gói thầu --</option>
+            <option value="001" data-name="Mua sắm thiết bị văn phòng Q2/2025" data-id="GT-2025-001" data-meta="Chỉ định thầu · Tiêu chí: Giá thấp nhất · Dự toán: 500.000.000đ" data-deadline="20/05/2025 17:00" data-status="open">Mua sắm thiết bị văn phòng Q2/2025 (GT-2025-001)</option>
+            <option value="002" data-name="Dịch vụ vệ sinh tòa nhà 2025" data-id="GT-2025-002" data-meta="Đấu thầu rộng rãi · Tiêu chí: Giá &amp; năng lực · Dự toán: 120.000.000đ" data-deadline="05/06/2025 17:00" data-status="open">Dịch vụ vệ sinh tòa nhà 2025 (GT-2025-002)</option>
+            <option value="004" data-name="Thuê xe đưa đón nhân viên tháng 6" data-id="GT-2025-004" data-meta="Chỉ định thầu · Tiêu chí: Giá thấp nhất · Dự toán: 45.000.000đ" data-deadline="25/05/2025 17:00" data-status="open">Thuê xe đưa đón nhân viên tháng 6 (GT-2025-004)</option>
+          </select>
+        </div>
+      </div>
+      <!-- Banner hiển thị gói đã chọn -->
+      <div id="tender-banner-wrap" style="display:none;">
+        <div class="tender-banner">
+          <div class="tb-info">
+            <div class="tb-name" id="tb-name-disp">—</div>
+            <div class="tb-id" id="tb-id-disp">—</div>
+          </div>
+          <span class="badge b-tl"><svg class="ico" style="font-size:10px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Đang mở</span>
+        </div>
+        <div class="dl-bar">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M12 7v5l3 3"/></svg>
+          <span>Hạn nộp hồ sơ: <strong id="tb-deadline-disp">—</strong> · Hồ sơ bị khóa sau thời điểm này.</span>
+        </div>
+      </div>
+      <!-- Placeholder khi chưa chọn -->
+      <div id="tender-banner-empty" style="text-align:center;padding:18px 0;color:var(--muted2);font-size:13px;">
+        👆 Vui lòng chọn gói thầu để tiếp tục
+      </div>
+    </div>
+  </div>
+  <div class="sub-body" id="sub-form-body" style="opacity:.35;pointer-events:none;user-select:none;">
+
+    <div class="form-card">
+      <div class="fc-title">Thông tin nhà thầu</div>
+      <div class="fgrid">
+        <div class="fg"><label>Tên công ty</label><input type="text" value="Công ty TNHH Thiết Bị ABC" readonly></div>
+        <div class="fg"><label>Mã số thuế</label><input type="text" value="0123456789" readonly></div>
+        <div class="fg"><label>Người đại diện <span style="color:var(--teal-l);">*</span></label><input type="text" placeholder="Họ và tên người đại diện"></div>
+        <div class="fg"><label>Chức vụ</label><input type="text" placeholder="VD: Giám đốc kinh doanh"></div>
+        <div class="fg"><label>Email liên hệ <span style="color:var(--teal-l);">*</span></label><input type="email" placeholder="email@company.com"></div>
+        <div class="fg"><label>Số điện thoại</label><input type="text" placeholder="0901 234 567"></div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="fc-title">Giá dự thầu</div>
+      <div class="fgrid">
+        <div class="fg full">
+          <label>Tổng giá dự thầu (VNĐ) <span style="color:var(--teal-l);">*</span></label>
+          <div class="price-row">
+            <input type="number" placeholder="VD: 485000000" id="price-input" oninput="updatePrice()">
+            <span class="price-unit">VNĐ</span>
+          </div>
+          <div id="price-display" style="font-size:12px;color:var(--teal);margin-top:5px;"></div>
+        </div>
+        <div class="fg full"><label>Điều kiện thanh toán</label>
+          <select><option>Thanh toán 100% sau nghiệm thu</option><option>Tạm ứng 30% — thanh toán 70% sau nghiệm thu</option><option>Thanh toán theo giai đoạn</option></select>
+        </div>
+        <div class="fg full"><label>Ghi chú về giá & cam kết</label><textarea placeholder="VD: Giá bao gồm bảo hành 12 tháng, hỗ trợ kỹ thuật 24/7, lắp đặt và đào tạo tại chỗ..."></textarea></div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="fc-title">Đề xuất kỹ thuật</div>
+      <div class="fgrid">
+        <div class="fg full"><label>Mô tả giải pháp kỹ thuật</label><textarea placeholder="Mô tả chi tiết về sản phẩm, dịch vụ đề xuất, thông số kỹ thuật, thương hiệu..."></textarea></div>
+        <div class="fg"><label>Thời gian thực hiện</label><input type="text" placeholder="VD: 15 ngày làm việc"></div>
+        <div class="fg"><label>Thời hạn bảo hành</label><input type="text" placeholder="VD: 24 tháng"></div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="fc-title">Hồ sơ đính kèm</div>
+      <div class="upload-zone" onclick="addFile()">
+        <div class="uz-icon"><svg class="ico" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-5-6z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M14 3v6h6M12 11v6m-2-2 2-2 2 2"/></svg></div>
+        <div class="uz-txt"><strong>Nhấn để tải file lên</strong> hoặc kéo & thả vào đây</div>
+        <div class="uz-sub">PDF, DOCX, XLSX, ZIP — Tối đa 50MB mỗi file</div>
+      </div>
+      <div class="file-items" id="file-list">
+        <div class="fi">
+          <div class="fi-l"><svg class="ico" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-5-6z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M14 3v6h6"/><text x="6" y="20" font-size="5" fill="currentColor" stroke="none" font-weight="600">PDF</text></svg><span>HoSo_DuThau_ABC.pdf</span></div>
+          <div class="fi-r"><span>2.4 MB</span><button class="fi-del">✕</button></div>
+        </div>
+        <div class="fi">
+          <div class="fi-l"><svg class="ico" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-5-6z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M14 3v6h6"/><text x="6" y="20" font-size="5" fill="currentColor" stroke="none" font-weight="600">XLS</text></svg><span>BaoGia_ChiTiet_ABC.xlsx</span></div>
+          <div class="fi-r"><span>1.1 MB</span><button class="fi-del">✕</button></div>
+        </div>
+        <div class="fi">
+          <div class="fi-l"><svg class="ico" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-5-6z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M14 3v6h6"/><text x="5.5" y="20" font-size="5" fill="currentColor" stroke="none" font-weight="600">DOC</text></svg><span>NangLuc_CongTy_ABC.docx</span></div>
+          <div class="fi-r"><span>850 KB</span><button class="fi-del">✕</button></div>
+        </div>
+      </div>
+      <div class="encrypt-note" style="margin-top:10px;">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span>Toàn bộ hồ sơ được mã hóa AES-256 ngay khi tải lên — chỉ giải mã tự động vào 20/05/2025 17:00 khi đến hạn mở thầu.</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="sub-footer">
+    <div class="sub-footer-inner">
+      <span class="sub-hint"><svg class="ico" style="font-size:14px;vertical-align:-2px;margin-right:4px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M12 8h.01M11 12h1v4h1"/></svg>Sau khi nộp, bạn sẽ nhận email xác nhận ngay lập tức.</span>
+      <div class="sub-actions">
+        <button class="btn-o">Lưu nháp</button>
+        <button class="btn-p" onclick="goto('result')">Xác nhận nộp hồ sơ <svg class="ico" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M5 13l4 4L19 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE 4: KẾT QUẢ ══ -->
+<div id="p-result" class="page">
+  <div class="res-header">
+    <div class="res-header-inner">
+      <div>
+        <h1 style="font-family:var(--serif);font-size:22px;font-weight:500;color:var(--ink);">Kết quả đấu thầu</h1>
+        <p style="font-size:13px;color:var(--muted);margin-top:2px;">12 gói đã có kết quả · Cập nhật 20/05/2025</p>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn-o btn-sm"><svg class="ico" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M12 5v10m-4-4 4 4 4-4M5 19h14"/></svg>Xuất báo cáo</button>
+        <button class="btn-p btn-sm"><svg class="ico" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M10 14 21 3 3 10l7 4 4 7 3-10z"/></svg>Đồng bộ Base Service</button>
+      </div>
+    </div>
+  </div>
+  <div class="res-frow">
+    <div class="res-frow-inner">
+      <button class="fchip on">Tất cả</button>
+      <button class="fchip">Đã có kết quả</button>
+      <button class="fchip">Đang chờ mở thầu</button>
+      <button class="fchip">Chờ phê duyệt</button>
+    </div>
+  </div>
+  <div class="res-body">
+    <div class="res-stats">
+      <div class="rst"><div class="rst-n tl">12</div><div class="rst-l">Gói có kết quả</div></div>
+      <div class="rst"><div class="rst-n">462tr</div><div class="rst-l">Giá trúng thầu thấp nhất</div></div>
+      <div class="rst"><div class="rst-n ab">15%</div><div class="rst-l">Tiết kiệm bình quân</div></div>
+      <div class="rst"><div class="rst-n">98%</div><div class="rst-l">Đúng hạn tự động</div></div>
+    </div>
+    <div class="res-cards">
+
+      <div class="rc" data-status="result">
+            <div class="rc-meta">GT-2025-001 · Mở thầu: 20/05/2025 17:00 · 3 hồ sơ · Tiêu chí: Giá thấp nhất</div>
+          </div>
+          <div class="rc-actions">
+            <span class="badge b-gn"><svg class="ico" style="font-size:10px;" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M5 13l4 4L19 7"/></svg>Có kết quả</span>
+            <button class="btn-o btn-sm"><svg class="ico" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M12 5v10m-4-4 4 4 4-4M5 19h14"/></svg>PDF</button>
+            <button class="btn-p btn-sm">Phê duyệt</button>
+          </div>
+        </div>
+        <table class="rtbl">
+          <thead>
+            <tr>
+              <th>Hạng</th>
+              <th>Nhà thầu</th>
+              <th>Ngày nộp</th>
+              <th>Hồ sơ</th>
+              <th style="text-align:right;">Giá dự thầu</th>
+              <th style="text-align:right;">So dự toán</th>
+              <th>Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="wr">
+              <td><div class="rk rk1">1</div></td>
+              <td style="font-weight:500;color:var(--ink);">Cty CP Văn Phòng XYZ <span class="badge b-tl" style="margin-left:6px;">Đề xuất trúng</span></td>
+              <td>19/05/2025</td>
+              <td style="font-size:12px;color:var(--muted);">HoSo_XYZ.pdf</td>
+              <td style="text-align:right;"><span class="pw">462.000.000đ</span></td>
+              <td style="text-align:right;"><span class="dn">-7,6%</span></td>
+              <td><span class="badge b-tl">Ký hợp đồng</span></td>
+            </tr>
+            <tr>
+              <td><div class="rk rk2">2</div></td>
+              <td>Công ty TNHH Thiết Bị ABC</td>
+              <td>18/05/2025</td>
+              <td style="font-size:12px;color:var(--muted);">HoSo_ABC.pdf, BaoGia_ABC.xlsx</td>
+              <td style="text-align:right;">485.000.000đ</td>
+              <td style="text-align:right;"><span class="dn">-3,0%</span></td>
+              <td><span class="badge b-gy">Không trúng</span></td>
+            </tr>
+            <tr>
+              <td><div class="rk rk3">3</div></td>
+              <td>Thương mại Đông Nam</td>
+              <td>17/05/2025</td>
+              <td style="font-size:12px;color:var(--muted);">HoSo_DN.pdf</td>
+              <td style="text-align:right;">498.000.000đ</td>
+              <td style="text-align:right;"><span class="dn">-0,4%</span></td>
+              <td><span class="badge b-gy">Không trúng</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="winner-box">
+          <div class="wb-t">🏆 Đề xuất trúng thầu</div>
+          <div class="wb-s">Cty CP Văn Phòng XYZ — 462.000.000đ</div>
+          <div class="wb-n">Sau khi phê duyệt, dữ liệu tự động đồng bộ về Base Service và email kết quả gửi đến toàn bộ nhà thầu.</div>
+        </div>
+      </div>
+
+      <div class="rc" data-status="waiting">
+        <div class="rc-hdr">
+          <div>
+            <div class="rc-name">Dịch vụ vệ sinh tòa nhà 2025</div>
+            <div class="rc-meta">GT-2025-002 · Hạn mở thầu: 05/06/2025 17:00 · 1/2 hồ sơ đã nộp</div>
+          </div>
+          <div class="rc-actions">
+            <span class="badge b-am"><svg class="ico" style="font-size:10px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M12 7v5l3 3"/></svg>Đang chờ</span>
+          </div>
+        </div>
+        <div class="pending-box">
+          <div class="pb-icon"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <div class="pb-t">Hồ sơ đang được mã hóa và khóa đến deadline</div>
+          <div class="pb-s">Kết quả sẽ tự động công bố vào 05/06/2025 17:00 · 1/2 nhà thầu đã nộp hồ sơ</div>
+        </div>
+      </div>
+
+      <div class="rc" data-status="approved">
+        <div class="rc-hdr">
+          <div>
+            <div class="rc-name">Mua sắm đồng phục nhân viên Q1/2025</div>
+            <div class="rc-meta">GT-2025-000 · Mở thầu: 10/04/2025 · 4 hồ sơ · Tiêu chí: Kết hợp giá & năng lực</div>
+          </div>
+          <div class="rc-actions">
+            <span class="badge b-gn"><svg class="ico" style="font-size:10px;" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M5 13l4 4L19 7"/></svg>Đã phê duyệt</span>
+            <button class="btn-o btn-sm"><svg class="ico" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M12 5v10m-4-4 4 4 4-4M5 19h14"/></svg>PDF</button>
+          </div>
+        </div>
+        <table class="rtbl">
+          <thead>
+            <tr>
+              <th>Hạng</th>
+              <th>Nhà thầu</th>
+              <th>Ngày nộp</th>
+              <th style="text-align:right;">Giá dự thầu</th>
+              <th style="text-align:right;">So dự toán</th>
+              <th>Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="wr">
+              <td><div class="rk rk1">1</div></td>
+              <td style="font-weight:500;color:var(--ink);">May mặc Thành Công <span class="badge b-gn" style="margin-left:6px;">Đã ký HĐ</span></td>
+              <td>08/04/2025</td>
+              <td style="text-align:right;"><span class="pw">185.000.000đ</span></td>
+              <td style="text-align:right;"><span class="dn">-7,5%</span></td>
+              <td><span class="badge b-gn">Hoàn thành</span></td>
+            </tr>
+            <tr>
+              <td><div class="rk rk2">2</div></td>
+              <td>Thời trang Phong Cách</td>
+              <td>07/04/2025</td>
+              <td style="text-align:right;">198.000.000đ</td>
+              <td style="text-align:right;"><span class="dn">-1%</span></td>
+              <td><span class="badge b-gy">Không trúng</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="winner-box" style="background:rgba(39,80,10,.04);border-top-color:rgba(39,80,10,.12);">
+          <div class="wb-t" style="color:var(--green);">✓ Hợp đồng đã được ký kết</div>
+          <div class="wb-s" style="color:var(--green);">May mặc Thành Công — 185.000.000đ · Ký ngày 15/04/2025</div>
+          <div class="wb-n" style="color:rgba(39,80,10,.6);">Dữ liệu đã đồng bộ về Base Service · Hợp đồng đang thực hiện</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const pages={home:'p-home',cat:'p-cat',submit:'p-submit',result:'p-result'};
+const tabs={home:'nt-home',cat:'nt-cat',submit:'nt-submit',result:'nt-result'};
+function goto(p){
+  Object.values(pages).forEach(id=>{document.getElementById(id).classList.remove('on');});
+  Object.values(tabs).forEach(id=>{document.getElementById(id).classList.remove('on');});
+  document.getElementById(pages[p]).classList.add('on');
+  document.getElementById(tabs[p]).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── Chọn gói thầu ──
+function selectPackage(val){
+  const banner = document.getElementById('tender-banner-wrap');
+  const empty  = document.getElementById('tender-banner-empty');
+  const form   = document.getElementById('sub-form-body');
+  if(!val){
+    banner.style.display='none';
+    empty.style.display='';
+    form.style.opacity='.35';
+    form.style.pointerEvents='none';
+    return;
+  }
+  const sel = document.getElementById('pkg-select');
+  const opt = sel.options[sel.selectedIndex];
+  document.getElementById('tb-name-disp').textContent = opt.dataset.name;
+  document.getElementById('tb-id-disp').textContent   = opt.dataset.id + ' · ' + opt.dataset.meta;
+  document.getElementById('tb-deadline-disp').textContent = opt.dataset.deadline;
+  banner.style.display='';
+  empty.style.display='none';
+  form.style.opacity='1';
+  form.style.pointerEvents='';
+  form.style.userSelect='';
+}
+
+// ── Giá dự thầu ──
+function updatePrice(){
+  const v=parseInt(document.getElementById('price-input').value)||0;
+  const d=document.getElementById('price-display');
+  if(v>0){d.textContent=new Intl.NumberFormat('vi-VN').format(v)+' đồng';}
+  else{d.textContent='';}
+}
+
+// ── Upload file ──
+const fileSvgs={
+  pdf:`<svg class="ico" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-5-6z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M14 3v6h6"/><text x="6" y="20" font-size="5" fill="currentColor" stroke="none" font-weight="600">PDF</text></svg>`,
+  xlsx:`<svg class="ico" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-5-6z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M14 3v6h6"/><text x="6" y="20" font-size="5" fill="currentColor" stroke="none" font-weight="600">XLS</text></svg>`,
+  docx:`<svg class="ico" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-5-6z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="M14 3v6h6"/><text x="5.5" y="20" font-size="5" fill="currentColor" stroke="none" font-weight="600">DOC</text></svg>`,
+};
+const fileNames=['TaiLieu_KyThuat.pdf','ChungChi_NangLuc.pdf','HoSo_NhaThai_BoSung.docx','BaoGia_CapNhat.xlsx'];
+let fi=0;
+function addFile(){
+  const nm=fileNames[fi%fileNames.length];fi++;
+  const sz=Math.floor(Math.random()*2000+200);
+  const ext=nm.split('.').pop();
+  const ico=fileSvgs[ext]||fileSvgs.pdf;
+  document.getElementById('file-list').insertAdjacentHTML('beforeend',`
+    <div class="fi">
+      <div class="fi-l">${ico}<span>${nm}</span></div>
+      <div class="fi-r"><span>${sz} KB</span><button class="fi-del">✕</button></div>
+    </div>`);
+}
+
+// ── Bộ lọc danh mục ──
+document.querySelectorAll('.fchip').forEach(c=>{
+  c.addEventListener('click',function(){
+    const par=this.closest('.filter-row-inner,.res-frow-inner');
+    if(par) par.querySelectorAll('.fchip').forEach(x=>x.classList.remove('on'));
+    this.classList.add('on');
+    if(par && par.closest('#p-cat')) filterCatalog();
+    if(par && par.closest('#p-result')) filterResult();
+  });
+});
+
+function filterCatalog(){
+  const activeChip=document.querySelector('#p-cat .filter-row-inner .fchip.on');
+  const chipLabel=(activeChip?activeChip.textContent.trim():'').replace(/\s*\(\d+\)/,'').trim();
+  const searchVal=document.getElementById('cat-search-input')?document.getElementById('cat-search-input').value.toLowerCase():'';
+  const statusMap={'Đang mở':'open','Sắp mở':'upcoming','Đã đóng':'closed'};
+  const typeMap={'Chỉ định thầu':'chi-dinh','Đấu thầu rộng rãi':'rong-rai'};
+  const filterStatus=statusMap[chipLabel]||null;
+  const filterType=typeMap[chipLabel]||null;
+  let visibleCount=0;
+  document.querySelectorAll('#cat-body .tc').forEach(card=>{
+    const matchStatus=!filterStatus||card.dataset.status===filterStatus;
+    const matchType=!filterType||card.dataset.type===filterType;
+    const name=card.querySelector('.tc-name').textContent.toLowerCase();
+    const id=card.querySelector('.tc-id').textContent.toLowerCase();
+    const matchSearch=!searchVal||name.includes(searchVal)||id.includes(searchVal);
+    const show=matchStatus&&matchType&&matchSearch;
+    card.style.display=show?'':'none';
+    if(show)visibleCount++;
+  });
+  const empty=document.getElementById('cat-empty');
+  if(empty)empty.style.display=visibleCount===0?'block':'none';
+}
+
+// ── Bộ lọc kết quả ──
+function filterResult(){
+  const activeChip=document.querySelector('#p-result .res-frow-inner .fchip.on');
+  const chipLabel=activeChip?activeChip.textContent.trim():'Tất cả';
+  const statusMap={
+    'Đã có kết quả':'result',
+    'Đang chờ mở thầu':'waiting',
+    'Chờ phê duyệt':'approved',
+  };
+  const filterStatus=statusMap[chipLabel]||null;
+  let visibleCount=0;
+  document.querySelectorAll('#p-result .rc').forEach(card=>{
+    const show=!filterStatus||card.dataset.status===filterStatus;
+    card.style.display=show?'':'none';
+    if(show)visibleCount++;
+  });
+  const cards=document.querySelector('#p-result .res-cards');
+  let empty=document.getElementById('result-empty');
+  if(!empty){
+    empty=document.createElement('div');
+    empty.id='result-empty';
+    empty.style.cssText='text-align:center;padding:56px 0;color:var(--muted2);display:none;';
+    empty.innerHTML='<div style="font-size:36px;margin-bottom:10px;">📭</div><div style="font-size:14px;font-weight:500;color:var(--muted);">Không có kết quả phù hợp</div>';
+    cards.appendChild(empty);
+  }
+  empty.style.display=visibleCount===0?'block':'none';
+}
+
+// ── Search danh mục ──
+const catSearchInput=document.querySelector('#p-cat .cat-search input');
+if(catSearchInput){
+  catSearchInput.id='cat-search-input';
+  catSearchInput.addEventListener('input',filterCatalog);
+}
+
+// ── Xoá file ──
+document.addEventListener('click',function(e){
+  if(e.target.classList.contains('fi-del'))e.target.closest('.fi').remove();
+});
+</script>
+</body>
+</html>
